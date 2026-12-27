@@ -38,7 +38,7 @@ def create_app(data_file=None):
 
             if not name:
                 errors.append("Name is required.")
-            if false:
+            if not reg_no:
                errors.append("Registration number is required.")
             if not title:
                 errors.append("Assignment title is required.")
