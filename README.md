@@ -1,3 +1,43 @@
+# Assignment Submission Portal (FA23-BSE-018)
+
+## Lab Final: containerised CI with Jenkins and Docker
+
+The portal stores submissions in `DATA_DIR/submissions.json`, listens on `0.0.0.0:PORT`.
+
+### Method 1: Dockerfile
+```
+docker build -t assignment-portal-fa23-bse-018 .
+docker run -d --name portal-manual -p 5000:5000 -v portal-data-manual:/app/data assignment-portal-fa23-bse-018
+docker rm -f portal-manual
+docker run --rm assignment-portal-fa23-bse-018 python -m pytest -v -p no:cacheprovider
+```
+
+### Method 2: Docker Compose
+```
+docker compose up -d --build
+docker compose down            # data is kept
+docker compose up -d
+docker compose run --rm test
+```
+`docker compose down -v` also deletes the named volume, so all submissions are lost.
+
+### Jenkins
+```
+docker build -t jenkins-docker ./jenkins
+docker run -d --name jenkins --restart unless-stopped -p 8080:8080 -v jenkins_home:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock --group-add 0 --add-host=host.docker.internal:host-gateway jenkins-docker
+ngrok http 8080
+```
+GitHub webhook: `https://<ngrok-address>/github-webhook/`
+
+Docker Hub image: https://hub.docker.com/r/YOUR_DOCKERHUB_USERNAME/assignment-portal-fa23-bse-018
+
+### Screenshots
+Add them to a `screenshots/` folder and link them here.
+
+---
+
+## Midterm (not assessed in the final)
+
 1. What is this project?
 
 A simple web portal where students submit an assignment by entering:

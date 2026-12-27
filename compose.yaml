@@ -1,0 +1,30 @@
+name: assignment-portal
+
+services:
+  portal:
+    build: .
+    image: assignment-portal-fa23-bse-018:${IMAGE_TAG:-latest}
+    ports:
+      - "5000:5000"
+    environment:
+      DATA_DIR: /app/data
+      PORT: "5000"
+    volumes:
+      - portal-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  test:
+    image: assignment-portal-fa23-bse-018:${IMAGE_TAG:-latest}
+    build: .
+    command: ["python", "-m", "pytest", "-v", "-p", "no:cacheprovider"]
+    profiles: ["test"]
+
+volumes:
+  portal-data:
+    name: portal-data-fa23-bse-018

@@ -3,4 +3,6 @@ __pycache__/
 .pytest_cache/
 submissions.json
 test-report.json
-report.xml
+report.xmldata/
+.env
+reports/

@@ -8,8 +8,14 @@ def is_valid_url(url):
     return p.scheme in ("http", "https") and "." in p.netloc
 
 
-def create_app(data_file="submissions.json"):
+def create_app(data_file=None):
     app = Flask(__name__)
+
+    # Where submissions are stored: <DATA_DIR>/submissions.json
+    if data_file is None:
+        data_dir = os.environ.get("DATA_DIR", "data")
+        os.makedirs(data_dir, exist_ok=True)
+        data_file = os.path.join(data_dir, "submissions.json")
 
     def load():
         if not os.path.exists(data_file):
@@ -56,4 +62,5 @@ def create_app(data_file="submissions.json"):
 
 
 if __name__ == "__main__":
-    create_app().run(debug=True)
+    port = int(os.environ.get("PORT", "5000"))
+    create_app().run(host="0.0.0.0", port=port)
